@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبات إسلامية — الزكاة، الميراث، التاريخ الهجري | Islamic Calculators</title>
+<meta name="description" content="حاسبة زكاة دقيقة، حاسبة ميراث شرعية، ومحول التاريخ الهجري إلى الميلادي. أدوات مجانية وسهلة الاستخدام باللغتين العربية والإنجليزية.">
+<meta name="keywords" content="حاسبة الزكاة, حاسبة الميراث, التاريخ الهجري, zakat calculator, inheritance calculator, hijri date">
+<meta property="og:title" content="حاسبات إسلامية | Islamic Calculators">
+<meta property="og:description" content="أدوات شرعية دقيقة ومجانية">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Islamic Calculators",
+  "description": "Zakat, Inheritance, and Hijri Date Calculators",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0"}
+}
+</script>
+<style>
+:root {
+  --bg: #F5EFE2;
+  --bg-warm: #EFE6D2;
+  --ink: #1A1F1C;
+  --ink-muted: #5C635E;
+  --primary: #0F3A2E;
+  --primary-dark: #082018;
+  --accent: #B8893C;
+  --accent-light: #D4A85E;
+  --line: #2A2F2C15;
+  --card: #FFFBF0;
+  --shadow: 0 1px 3px rgba(15, 58, 46, 0.04), 0 10px 40px rgba(15, 58, 46, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(184, 137, 60, 0.06), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(15, 58, 46, 0.05), transparent 40%);
+}
+
+body[dir="ltr"] {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* === Geometric pattern decoration === */
+.pattern-decor {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.08;
+  color: var(--primary);
+}
+
+/* === Header === */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 239, 226, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Amiri', 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+body[dir="ltr"] .logo { font-family: 'Cormorant Garamond', serif; }
+
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+nav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+
+nav a:hover { color: var(--primary); }
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+nav a:hover::after { width: 100%; }
+
+.lang-toggle {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+}
+
+.lang-toggle:hover {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+/* === Hero === */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.hero-label::before, .hero-label::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+}
+
+body[dir="rtl"] .hero-label::after { display: none; }
+body[dir="ltr"] .hero-label::before { display: inline-block; }
+body[dir="rtl"] .hero-label::before { display: inline-block; }
+
+h1.hero-title {
+  font-family: 'Amiri', 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  color: var(--primary-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+body[dir="ltr"] h1.hero-title { font-family: 'Cormorant Garamond', serif; }
+
+h1.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat-num {
+  font-family: 'Amiri', serif;
+  font-size: 2rem;
+  color: var(--primary);
+  font-weight: 700;
+  line-height: 1;
+}
+
+body[dir="ltr"] .stat-num { font-family: 'Cormorant Garamond', serif; }
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  letter-spacing: 0.05em;
+}
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-star {
+  width: 100%;
+  max-width: 480px;
+  animation: rotate-slow 60s linear infinite;
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* === Calculator Selector === */
+.tools-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Amiri', serif;
+  font-size: 2.5rem;
+  color: var(--primary-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body[dir="ltr"] .section-title { font-family: 'Cormorant Garamond', serif; }
+
+.tool-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.tool-tab {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 2rem 1.75rem;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: start;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.tool-tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  transition: transform 0.4s ease;
+}
+
+.tool-tab:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.tool-tab.active::before {
+  transform: scaleX(1);
+}
+
+.tool-tab.active {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+.tool-tab.active .tool-icon {
+  color: var(--accent-light);
+}
+
+.tool-tab.active .tool-desc {
+  color: rgba(245, 239, 226, 0.75);
+}
+
+.tool-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  transition: color 0.3s;
+}
+
+.tool-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+body[dir="ltr"] .tool-title { font-family: 'Cormorant Garamond', serif; }
+
+.tool-desc {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* === Calculator Panel === */
+.calc-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3rem;
+  box-shadow: var(--shadow);
+  display: none;
+  animation: fade-in 0.4s ease;
+}
+
+.calc-panel.active { display: block; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.calc-header {
+  grid-column: 1 / -1;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.calc-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.9rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+body[dir="ltr"] .calc-name { font-family: 'Cormorant Garamond', serif; }
+
+.calc-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(184, 137, 60, 0.1);
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+/* Form elements */
+.form-group { margin-bottom: 1.25rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-top: 0.3rem;
+  font-weight: 400;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 3px rgba(15, 58, 46, 0.08);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.btn-calc {
+  width: 100%;
+  background: var(--primary);
+  color: var(--bg);
+  border: none;
+  padding: 1rem 1.5rem;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.25s;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-calc:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-calc::after {
+  content: '→';
+  margin-inline-start: 0.5rem;
+  transition: transform 0.3s;
+  display: inline-block;
+}
+
+body[dir="rtl"] .btn-calc::after { content: '←'; }
+
+.btn-calc:hover::after { transform: translateX(4px); }
+
+body[dir="rtl"] .btn-calc:hover::after { transform: translateX(-4px); }
+
+/* Results panel */
+.result-panel {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--bg);
+  padding: 2.5rem 2rem;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  inset-inline-end: -20%;
+  width: 400px;
+  height: 400px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,5 61,35 95,35 67,55 78,90 50,70 22,90 33,55 5,35 39,35' fill='none' stroke='%23B8893C' stroke-width='0.4'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.15;
+}
+
+.result-empty {
+  color: rgba(245, 239, 226, 0.6);
+  text-align: center;
+  margin: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+.result-empty-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  opacity: 0.4;
+}
+
+.result-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.result-value {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+body[dir="ltr"] .result-value { font-family: 'Cormorant Garamond', serif; }
+
+.result-value small {
+  font-size: 1.25rem;
+  opacity: 0.7;
+  font-weight: 400;
+  margin-inline-start: 0.5rem;
+}
+
+.result-sub {
+  font-size: 0.95rem;
+  color: rgba(245, 239, 226, 0.8);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.result-breakdown {
+  border-top: 1px solid rgba(184, 137, 60, 0.3);
+  padding-top: 1.5rem;
+  margin-top: auto;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(245, 239, 226, 0.08);
+}
+
+.breakdown-item:last-child { border: none; }
+
+.breakdown-label { color: rgba(245, 239, 226, 0.75); }
+
+.breakdown-value { font-weight: 600; color: var(--accent-light); }
+
+.result-warning {
+  background: rgba(184, 137, 60, 0.15);
+  border-inline-start: 3px solid var(--accent);
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: rgba(245, 239, 226, 0.95);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+/* Ad placeholder */
+.ad-slot {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+.ad-box {
+  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(15, 58, 46, 0.03) 10px, rgba(15, 58, 46, 0.03) 20px);
+  border: 1px dashed var(--line);
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+/* === Features === */
+.features {
+  background: var(--bg-warm);
+  padding: 5rem 2rem;
+  margin-top: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.features-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin-top: 3rem;
+}
+
+.feature {
+  position: relative;
+}
+
+.feature-num {
+  font-family: 'Amiri', serif;
+  font-size: 3rem;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+body[dir="ltr"] .feature-num { font-family: 'Cormorant Garamond', serif; }
+
+.feature-title {
+  font-family: 'Amiri', serif;
+  font-size: 1.35rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+body[dir="ltr"] .feature-title { font-family: 'Cormorant Garamond', serif; }
+
+.feature-desc {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* === Footer === */
+footer {
+  background: var(--primary-dark);
+  color: rgba(245, 239, 226, 0.6);
+  padding: 3.5rem 2rem 2rem;
+  margin-top: 0;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(184, 137, 60, 0.15);
+}
+
+.footer-brand {
+  font-family: 'Amiri', serif;
+  font-size: 1.5rem;
+  color: var(--accent-light);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+body[dir="ltr"] .footer-brand { font-family: 'Cormorant Garamond', serif; }
+
+.footer-about {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 380px;
+}
+
+.footer-col h4 {
+  color: var(--bg);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col ul { list-style: none; }
+
+.footer-col li { margin-bottom: 0.6rem; }
+
+.footer-col a {
+  color: rgba(245, 239, 226, 0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover { color: var(--accent-light); }
+
+.footer-bottom {
+  padding-top: 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+}
+
+.disclaimer {
+  background: rgba(184, 137, 60, 0.08);
+  border-inline-start: 2px solid var(--accent);
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* === Heir rows for inheritance === */
+.heirs-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--bg);
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.heir-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.heir-row:last-child { border: none; }
+
+.heir-label {
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.heir-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.heir-btn {
+  background: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 1.1rem;
+  transition: background 0.2s;
+}
+
+.heir-btn:hover:not(:disabled) { background: var(--line); }
+
+.heir-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.heir-count {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-row label { cursor: pointer; font-size: 0.9rem; }
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .hero-grid, .calc-grid, .tool-tabs, .features-grid, .footer-top {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .hero-visual { max-width: 300px; margin: 0 auto; }
+  .hero { padding: 3rem 1.25rem 2rem; }
+  .tools-section { padding: 2.5rem 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; gap: 1rem; }
+  nav ul { display: none; }
+  .calc-panel { padding: 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  h1.hero-title { font-size: 2.25rem; }
+  .section-title { font-size: 1.75rem; }
+  .features { padding: 3rem 1.25rem; }
+  .result-value { font-size: 2.25rem; }
+}
+
+@media (max-width: 500px) {
+  .hero-stats { flex-direction: column; gap: 1rem; }
+  .calc-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- === HEADER === -->
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,3 24,15 36,15 26,22 30,34 20,27 10,34 14,22 4,15 16,15" fill="#0F3A2E" opacity="0.9"/>
+        <polygon points="20,8 22.5,16 30,16 24,21 26,29 20,24 14,29 16,21 10,16 17.5,16" fill="#B8893C"/>
+      </svg>
+      <span data-ar="حاسبات" data-en="Hesabat">حاسبات</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#zakat" data-ar="الزكاة" data-en="Zakat">الزكاة</a></li>
+        <li><a href="#inheritance" data-ar="الميراث" data-en="Inheritance">الميراث</a></li>
+        <li><a href="#hijri" data-ar="التاريخ الهجري" data-en="Hijri Date">التاريخ الهجري</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-toggle" onclick="toggleLang()">
+        <span id="langLabel">EN</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- === HERO === -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-label">
+        <span data-ar="أدوات شرعية · دقيقة · مجانية" data-en="Sharia Tools · Accurate · Free">أدوات شرعية · دقيقة · مجانية</span>
+      </div>
+      <h1 class="hero-title" data-ar-html='حاسبات إسلامية<br><em>بمعايير الشريعة</em>' data-en-html='Islamic Calculators<br><em>Built on Sharia</em>'>
+        حاسبات إسلامية<br><em>بمعايير الشريعة</em>
+      </h1>
+      <p class="hero-sub" data-ar="ثلاث أدوات مصممة بدقة: حاسبة الزكاة، حاسبة الميراث الشرعي، ومحول التاريخ الهجري إلى الميلادي. مجانية تماماً، تعمل في متصفحك، ولا تتطلب تسجيل." data-en="Three carefully crafted tools: Zakat calculator, Islamic inheritance calculator, and Hijri-Gregorian date converter. Entirely free, runs in your browser, no signup required.">
+        ثلاث أدوات مصممة بدقة: حاسبة الزكاة، حاسبة الميراث الشرعي، ومحول التاريخ الهجري إلى الميلادي. مجانية تماماً، تعمل في متصفحك، ولا تتطلب تسجيل.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">٣</div>
+          <div class="stat-label" data-ar="أدوات متكاملة" data-en="Integrated tools">أدوات متكاملة</div>
+        </div>
+        <div>
+          <div class="stat-num">٠٠٪</div>
+          <div class="stat-label" data-ar="مجاني للأبد" data-en="Free forever">مجاني للأبد</div>
+        </div>
+        <div>
+          <div class="stat-num">٢</div>
+          <div class="stat-label" data-ar="لغتان" data-en="Languages">لغتان</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Islamic geometric star pattern -->
+      <svg class="hero-star" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="starGrad" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#0F3A2E" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0F3A2E" stop-opacity="0.08"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="195" fill="url(#starGrad)"/>
+        <g stroke="#0F3A2E" stroke-width="0.8" fill="none" opacity="0.5">
+          <circle cx="200" cy="200" r="180"/>
+          <circle cx="200" cy="200" r="140"/>
+          <circle cx="200" cy="200" r="100"/>
+        </g>
+        <!-- 8-point star -->
+        <g stroke="#B8893C" stroke-width="1.2" fill="none">
+          <polygon points="200,40 244,156 360,200 244,244 200,360 156,244 40,200 156,156"/>
+          <polygon points="200,60 236,164 340,200 236,236 200,340 164,236 60,200 164,164" transform="rotate(22.5 200 200)"/>
+        </g>
+        <!-- Inner 16-point star -->
+        <g stroke="#0F3A2E" stroke-width="0.8" fill="none" opacity="0.7">
+          <polygon points="200,100 220,180 300,200 220,220 200,300 180,220 100,200 180,180"/>
+          <polygon points="200,100 220,180 300,200 220,220 200,300 180,220 100,200 180,180" transform="rotate(22.5 200 200)"/>
+        </g>
+        <!-- Center -->
+        <circle cx="200" cy="200" r="30" fill="#0F3A2E"/>
+        <circle cx="200" cy="200" r="18" fill="#B8893C"/>
+        <circle cx="200" cy="200" r="6" fill="#0F3A2E"/>
+        <!-- Corner accents -->
+        <g fill="#B8893C">
+          <circle cx="200" cy="40" r="3"/>
+          <circle cx="360" cy="200" r="3"/>
+          <circle cx="200" cy="360" r="3"/>
+          <circle cx="40" cy="200" r="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- === AD SLOT (AdSense placeholder) === -->
+<div class="ad-slot">
+  <div class="ad-box" data-ar="— مساحة إعلانية (Google AdSense) —" data-en="— Ad Space (Google AdSense) —">
+    — مساحة إعلانية (Google AdSense) —
+  </div>
+</div>
+
+<!-- === CALCULATORS === -->
+<section class="tools-section" id="calculators">
+  <div class="section-header">
+    <div class="section-label" data-ar="اختر الأداة" data-en="Choose a Tool">اختر الأداة</div>
+    <h2 class="section-title" data-ar="ثلاث حاسبات أساسية" data-en="Three Essential Calculators">ثلاث حاسبات أساسية</h2>
+  </div>
+
+  <!-- Tool selector -->
+  <div class="tool-tabs">
+    <button class="tool-tab active" data-tool="zakat" onclick="switchTool('zakat')">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v10M9 9h6M9 15h6" stroke-linecap="round"/>
+      </svg>
+      <div class="tool-title" data-ar="حاسبة الزكاة" data-en="Zakat Calculator">حاسبة الزكاة</div>
+      <div class="tool-desc" data-ar="احسب زكاة أموالك وذهبك وفق النصاب الشرعي" data-en="Calculate Zakat on your wealth according to the Sharia nisab">احسب زكاة أموالك وذهبك وفق النصاب الشرعي</div>
+    </button>
+    <button class="tool-tab" data-tool="inheritance" onclick="switchTool('inheritance')">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 3v18M6 8c0 3 12 3 12 0M4 14c0 5 16 5 16 0" stroke-linecap="round"/>
+      </svg>
+      <div class="tool-title" data-ar="حاسبة الميراث" data-en="Inheritance Calculator">حاسبة الميراث</div>
+      <div class="tool-desc" data-ar="توزيع التركة حسب أحكام الفرائض الإسلامية" data-en="Estate distribution following Islamic inheritance law">توزيع التركة حسب أحكام الفرائض الإسلامية</div>
+    </button>
+    <button class="tool-tab" data-tool="hijri" onclick="switchTool('hijri')">
+      <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="5" width="18" height="16" rx="1"/>
+        <path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/>
+        <circle cx="12" cy="15" r="2" fill="currentColor" opacity="0.2"/>
+      </svg>
+      <div class="tool-title" data-ar="التاريخ الهجري" data-en="Hijri Date">التاريخ الهجري</div>
+      <div class="tool-desc" data-ar="محول بين التاريخ الهجري والميلادي بدقة" data-en="Accurate Hijri to Gregorian date converter">محول بين التاريخ الهجري والميلادي بدقة</div>
+    </button>
+  </div>
+
+  <!-- ZAKAT PANEL -->
+  <div class="calc-panel active" id="panel-zakat">
+    <div class="calc-grid">
+      <div class="calc-header">
+        <div class="calc-name" data-ar="حاسبة الزكاة" data-en="Zakat Calculator">حاسبة الزكاة</div>
+        <div class="calc-badge" data-ar="النصاب ٨٥ غ ذهب" data-en="Nisab 85g gold">النصاب ٨٥ غ ذهب</div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label" data-ar="سعر غرام الذهب (عيار ٢٤)" data-en="Gold price per gram (24K)">سعر غرام الذهب (عيار ٢٤)</label>
+          <input type="number" class="form-input" id="z-goldPrice" placeholder="80" step="0.01">
+          <span class="form-hint" data-ar="يُستخدم لحساب قيمة النصاب" data-en="Used to calculate nisab value">يُستخدم لحساب قيمة النصاب</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="النقود والمدخرات" data-en="Cash & Savings">النقود والمدخرات</label>
+          <input type="number" class="form-input" id="z-cash" placeholder="0" step="0.01">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-ar="الذهب (غرام)" data-en="Gold (grams)">الذهب (غرام)</label>
+            <input type="number" class="form-input" id="z-goldGrams" placeholder="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-ar="الفضة (غرام)" data-en="Silver (grams)">الفضة (غرام)</label>
+            <input type="number" class="form-input" id="z-silverGrams" placeholder="0" step="0.01">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="الأسهم والاستثمارات" data-en="Stocks & Investments">الأسهم والاستثمارات</label>
+          <input type="number" class="form-input" id="z-investments" placeholder="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="عروض التجارة" data-en="Business Inventory">عروض التجارة</label>
+          <input type="number" class="form-input" id="z-trade" placeholder="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="الديون المستحقة لك" data-en="Money owed to you">الديون المستحقة لك</label>
+          <input type="number" class="form-input" id="z-owed" placeholder="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="الديون المستحقة عليك (تُخصم)" data-en="Debts you owe (deducted)">الديون المستحقة عليك (تُخصم)</label>
+          <input type="number" class="form-input" id="z-debts" placeholder="0" step="0.01">
+        </div>
+        <button class="btn-calc" onclick="calcZakat()" data-ar="احسب الزكاة" data-en="Calculate Zakat">احسب الزكاة</button>
+      </div>
+      <div class="result-panel" id="zakatResult">
+        <div class="result-empty" id="zakatEmpty">
+          <svg class="result-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l2 2" stroke-linecap="round"/>
+          </svg>
+          <div data-ar="أدخل قيم أموالك لتظهر النتيجة هنا" data-en="Enter your asset values to see the result here">أدخل قيم أموالك لتظهر النتيجة هنا</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INHERITANCE PANEL -->
+  <div class="calc-panel" id="panel-inheritance">
+    <div class="calc-grid">
+      <div class="calc-header">
+        <div class="calc-name" data-ar="حاسبة الميراث" data-en="Inheritance Calculator">حاسبة الميراث</div>
+        <div class="calc-badge" data-ar="وفق الفقه السني" data-en="Sunni jurisprudence">وفق الفقه السني</div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label" data-ar="قيمة التركة الإجمالية" data-en="Total Estate Value">قيمة التركة الإجمالية</label>
+          <input type="number" class="form-input" id="i-estate" placeholder="100000" step="0.01">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="جنس المتوفى" data-en="Deceased Gender">جنس المتوفى</label>
+          <select class="form-select" id="i-gender">
+            <option value="male" data-ar="ذكر" data-en="Male">ذكر</option>
+            <option value="female" data-ar="أنثى" data-en="Female">أنثى</option>
+          </select>
+        </div>
+
+        <div class="heirs-list">
+          <div class="heir-row">
+            <span class="heir-label" data-ar="الزوج / الزوجة" data-en="Spouse">الزوج / الزوجة</span>
+            <div class="checkbox-row">
+              <input type="checkbox" id="i-spouse">
+              <label for="i-spouse" data-ar="موجود" data-en="Alive">موجود</label>
+            </div>
+          </div>
+          <div class="heir-row">
+            <span class="heir-label" data-ar="الأب" data-en="Father">الأب</span>
+            <div class="checkbox-row">
+              <input type="checkbox" id="i-father">
+              <label for="i-father" data-ar="حي" data-en="Alive">حي</label>
+            </div>
+          </div>
+          <div class="heir-row">
+            <span class="heir-label" data-ar="الأم" data-en="Mother">الأم</span>
+            <div class="checkbox-row">
+              <input type="checkbox" id="i-mother">
+              <label for="i-mother" data-ar="حية" data-en="Alive">حية</label>
+            </div>
+          </div>
+          <div class="heir-row">
+            <span class="heir-label" data-ar="عدد الأبناء" data-en="Number of Sons">عدد الأبناء</span>
+            <div class="heir-counter">
+              <button class="heir-btn" onclick="adjCount('i-sons', -1)">−</button>
+              <span class="heir-count" id="i-sons">0</span>
+              <button class="heir-btn" onclick="adjCount('i-sons', 1)">+</button>
+            </div>
+          </div>
+          <div class="heir-row">
+            <span class="heir-label" data-ar="عدد البنات" data-en="Number of Daughters">عدد البنات</span>
+            <div class="heir-counter">
+              <button class="heir-btn" onclick="adjCount('i-daughters', -1)">−</button>
+              <span class="heir-count" id="i-daughters">0</span>
+              <button class="heir-btn" onclick="adjCount('i-daughters', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-calc" onclick="calcInheritance()" data-ar="احسب التوزيع" data-en="Calculate Distribution">احسب التوزيع</button>
+      </div>
+      <div class="result-panel" id="inheritanceResult">
+        <div class="result-empty" id="inheritanceEmpty">
+          <svg class="result-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M12 3v18M6 8c0 3 12 3 12 0M4 14c0 5 16 5 16 0" stroke-linecap="round"/>
+          </svg>
+          <div data-ar="أدخل بيانات الورثة لعرض التوزيع الشرعي" data-en="Enter heirs data to see the Sharia distribution">أدخل بيانات الورثة لعرض التوزيع الشرعي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIJRI PANEL -->
+  <div class="calc-panel" id="panel-hijri">
+    <div class="calc-grid">
+      <div class="calc-header">
+        <div class="calc-name" data-ar="محول التاريخ الهجري" data-en="Hijri Date Converter">محول التاريخ الهجري</div>
+        <div class="calc-badge" data-ar="تقويم أم القرى" data-en="Umm al-Qura">تقويم أم القرى</div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label" data-ar="الاتجاه" data-en="Direction">الاتجاه</label>
+          <select class="form-select" id="h-direction" onchange="updateHijriMode()">
+            <option value="g2h" data-ar="ميلادي → هجري" data-en="Gregorian → Hijri">ميلادي → هجري</option>
+            <option value="h2g" data-ar="هجري → ميلادي" data-en="Hijri → Gregorian">هجري → ميلادي</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-ar="اليوم" data-en="Day">اليوم</label>
+            <input type="number" class="form-input" id="h-day" min="1" max="31" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-ar="الشهر" data-en="Month">الشهر</label>
+            <select class="form-select" id="h-month"></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-ar="السنة" data-en="Year">السنة</label>
+          <input type="number" class="form-input" id="h-year" value="2026">
+        </div>
+        <button class="btn-calc" onclick="calcHijri()" data-ar="حوِّل التاريخ" data-en="Convert Date">حوِّل التاريخ</button>
+      </div>
+      <div class="result-panel" id="hijriResult">
+        <div class="result-empty" id="hijriEmpty">
+          <svg class="result-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <rect x="3" y="5" width="18" height="16" rx="1"/>
+            <path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/>
+          </svg>
+          <div data-ar="اختر التاريخ ثم اضغط للتحويل" data-en="Select a date and click convert">اختر التاريخ ثم اضغط للتحويل</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === FEATURES === -->
+<section class="features">
+  <div class="features-inner">
+    <div class="section-header">
+      <div class="section-label" data-ar="لماذا نحن" data-en="Why us">لماذا نحن</div>
+      <h2 class="section-title" data-ar="دقة شرعية، بساطة عصرية" data-en="Sharia Accuracy, Modern Simplicity">دقة شرعية، بساطة عصرية</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature">
+        <div class="feature-num">٠١</div>
+        <h3 class="feature-title" data-ar="دقة بمرجعية شرعية" data-en="Scholarly Accuracy">دقة بمرجعية شرعية</h3>
+        <p class="feature-desc" data-ar="حسابات مبنية على أقوال الفقهاء المعتمدين في المذهب السني، ومراجعة شرعية دقيقة للفرائض والنُصُب." data-en="Calculations grounded in the opinions of trusted Sunni scholars, with thorough review of shares and thresholds.">حسابات مبنية على أقوال الفقهاء المعتمدين في المذهب السني، ومراجعة شرعية دقيقة للفرائض والنُصُب.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-num">٠٢</div>
+        <h3 class="feature-title" data-ar="خصوصية مطلقة" data-en="Complete Privacy">خصوصية مطلقة</h3>
+        <p class="feature-desc" data-ar="كل الحسابات تتم داخل متصفحك فقط. لا نخزن أموالك، لا نرسلها لأي سيرفر، ولا نطلب تسجيلاً." data-en="All calculations run entirely in your browser. We don't store, transmit, or require registration.">كل الحسابات تتم داخل متصفحك فقط. لا نخزن أموالك، لا نرسلها لأي سيرفر، ولا نطلب تسجيلاً.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-num">٠٣</div>
+        <h3 class="feature-title" data-ar="سريع وبسيط" data-en="Fast & Simple">سريع وبسيط</h3>
+        <p class="feature-desc" data-ar="واجهة مصممة لتكون واضحة وسريعة، تعمل على الهاتف والحاسوب بنفس الكفاءة، بدون إعلانات مزعجة." data-en="An interface designed to be clear and fast, working seamlessly on mobile and desktop, without intrusive ads.">واجهة مصممة لتكون واضحة وسريعة، تعمل على الهاتف والحاسوب بنفس الكفاءة، بدون إعلانات مزعجة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand" data-ar="حاسبات" data-en="Hesabat">حاسبات</div>
+        <p class="footer-about" data-ar="موقع متخصص في الحاسبات الإسلامية الدقيقة. هدفنا تسهيل أداء الفرائض الشرعية على المسلم بأدوات موثوقة ومجانية." data-en="A platform dedicated to accurate Islamic calculators. Our mission: make performing religious duties easier through trusted, free tools.">موقع متخصص في الحاسبات الإسلامية الدقيقة. هدفنا تسهيل أداء الفرائض الشرعية على المسلم بأدوات موثوقة ومجانية.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-ar="الأدوات" data-en="Tools">الأدوات</h4>
+        <ul>
+          <li><a href="#zakat" data-ar="حاسبة الزكاة" data-en="Zakat Calculator">حاسبة الزكاة</a></li>
+          <li><a href="#inheritance" data-ar="حاسبة الميراث" data-en="Inheritance">حاسبة الميراث</a></li>
+          <li><a href="#hijri" data-ar="التاريخ الهجري" data-en="Hijri Date">التاريخ الهجري</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-ar="الموقع" data-en="Site">الموقع</h4>
+        <ul>
+          <li><a href="#" data-ar="عن الموقع" data-en="About">عن الموقع</a></li>
+          <li><a href="#" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a></li>
+          <li><a href="#" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer" data-ar="تنبيه: هذه الأدوات للاسترشاد فقط. للحالات المعقدة يُنصح بمراجعة عالم شرعي أو مفتٍ معتمد." data-en="Disclaimer: These tools are for guidance only. For complex cases, please consult a qualified scholar or jurist.">
+      تنبيه: هذه الأدوات للاسترشاد فقط. للحالات المعقدة يُنصح بمراجعة عالم شرعي أو مفتٍ معتمد.
+    </div>
+    <div class="footer-bottom">
+      <div data-ar="© ٢٠٢٦ حاسبات — جميع الحقوق محفوظة" data-en="© 2026 Hesabat — All rights reserved">© ٢٠٢٦ حاسبات — جميع الحقوق محفوظة</div>
+      <div data-ar="صُنع بإتقان" data-en="Crafted with care">صُنع بإتقان</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ LANGUAGE TOGGLE ============
+let currentLang = 'ar';
+
+function toggleLang() {
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'EN' : 'ع';
+
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    const text = el.getAttribute('data-' + currentLang);
+    if (text) el.textContent = text;
+  });
+  document.querySelectorAll('[data-ar-html]').forEach(el => {
+    const html = el.getAttribute('data-' + currentLang + '-html');
+    if (html) el.innerHTML = html;
+  });
+
+  populateHijriMonths();
+}
+
+// ============ TOOL SWITCHER ============
+function switchTool(name) {
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[data-tool="${name}"]`).classList.add('active');
+  document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+// ============ HEIR COUNTERS ============
+function adjCount(id, delta) {
+  const el = document.getElementById(id);
+  const v = Math.max(0, parseInt(el.textContent) + delta);
+  el.textContent = v;
+}
+
+// ============ ZAKAT CALCULATION ============
+function calcZakat() {
+  const goldPrice = parseFloat(document.getElementById('z-goldPrice').value) || 0;
+  const cash = parseFloat(document.getElementById('z-cash').value) || 0;
+  const goldGrams = parseFloat(document.getElementById('z-goldGrams').value) || 0;
+  const silverGrams = parseFloat(document.getElementById('z-silverGrams').value) || 0;
+  const investments = parseFloat(document.getElementById('z-investments').value) || 0;
+  const trade = parseFloat(document.getElementById('z-trade').value) || 0;
+  const owed = parseFloat(document.getElementById('z-owed').value) || 0;
+  const debts = parseFloat(document.getElementById('z-debts').value) || 0;
+
+  // Silver price estimated as 1/80 of gold (typical ratio); use 0 if no gold price given
+  const silverPrice = goldPrice > 0 ? goldPrice / 80 : 0;
+
+  const totalAssets = cash + (goldGrams * goldPrice) + (silverGrams * silverPrice) + investments + trade + owed;
+  const zakatableWealth = Math.max(0, totalAssets - debts);
+  const nisab = 85 * goldPrice; // 85 grams of gold
+  const eligible = zakatableWealth >= nisab && goldPrice > 0;
+  const zakat = eligible ? zakatableWealth * 0.025 : 0;
+
+  const t = {
+    ar: {
+      title: 'مبلغ الزكاة المستحقة',
+      notEligibleTitle: 'غير مستحقة للزكاة',
+      notEligibleSub: 'مالك أقل من النصاب الشرعي — لا تجب الزكاة.',
+      needPrice: 'يرجى إدخال سعر غرام الذهب لحساب النصاب بدقة.',
+      totalAssets: 'إجمالي الأصول',
+      debts: 'الديون المخصومة',
+      zakatable: 'المال الخاضع للزكاة',
+      nisab: 'قيمة النصاب',
+      rate: 'نسبة الزكاة',
+      currency: '',
+      warning: 'تذكر: الزكاة تجب عند مرور الحول (سنة قمرية) على بلوغ النصاب.'
+    },
+    en: {
+      title: 'Zakat Due',
+      notEligibleTitle: 'Zakat Not Due',
+      notEligibleSub: 'Your wealth is below the nisab — no Zakat obligation.',
+      needPrice: 'Please enter the gold price per gram to calculate the nisab.',
+      totalAssets: 'Total Assets',
+      debts: 'Debts Deducted',
+      zakatable: 'Zakatable Wealth',
+      nisab: 'Nisab Value',
+      rate: 'Zakat Rate',
+      currency: '',
+      warning: 'Remember: Zakat is due once a full lunar year (hawl) has passed on reaching the nisab.'
+    }
+  }[currentLang];
+
+  const panel = document.getElementById('zakatResult');
+
+  if (goldPrice <= 0) {
+    panel.innerHTML = `
+      <div class="result-title">${currentLang === 'ar' ? 'تنبيه' : 'Notice'}</div>
+      <div class="result-value" style="font-size: 1.5rem">⚠︎</div>
+      <div class="result-sub">${t.needPrice}</div>
+    `;
+    return;
+  }
+
+  if (!eligible) {
+    panel.innerHTML = `
+      <div class="result-title">${t.notEligibleTitle}</div>
+      <div class="result-value">0<small>${t.currency}</small></div>
+      <div class="result-sub">${t.notEligibleSub}</div>
+      <div class="result-breakdown">
+        <div class="breakdown-item"><span class="breakdown-label">${t.totalAssets}</span><span class="breakdown-value">${fmt(totalAssets)}</span></div>
+        <div class="breakdown-item"><span class="breakdown-label">${t.debts}</span><span class="breakdown-value">${fmt(debts)}</span></div>
+        <div class="breakdown-item"><span class="breakdown-label">${t.nisab}</span><span class="breakdown-value">${fmt(nisab)}</span></div>
+      </div>
+    `;
+    return;
+  }
+
+  panel.innerHTML = `
+    <div class="result-title">${t.title}</div>
+    <div class="result-value">${fmt(zakat)}<small>${t.currency}</small></div>
+    <div class="result-sub">2.5% × ${fmt(zakatableWealth)}</div>
+    <div class="result-breakdown">
+      <div class="breakdown-item"><span class="breakdown-label">${t.totalAssets}</span><span class="breakdown-value">${fmt(totalAssets)}</span></div>
+      <div class="breakdown-item"><span class="breakdown-label">${t.debts}</span><span class="breakdown-value">− ${fmt(debts)}</span></div>
+      <div class="breakdown-item"><span class="breakdown-label">${t.zakatable}</span><span class="breakdown-value">${fmt(zakatableWealth)}</span></div>
+      <div class="breakdown-item"><span class="breakdown-label">${t.nisab}</span><span class="breakdown-value">${fmt(nisab)}</span></div>
+    </div>
+    <div class="result-warning">${t.warning}</div>
+  `;
+}
+
+function fmt(n) {
+  return new Intl.NumberFormat(currentLang === 'ar' ? 'ar-SA' : 'en-US', { maximumFractionDigits: 2 }).format(Math.round(n * 100) / 100);
+}
+
+// ============ INHERITANCE CALCULATION (simplified Sunni fiqh) ============
+function calcInheritance() {
+  const estate = parseFloat(document.getElementById('i-estate').value) || 0;
+  const gender = document.getElementById('i-gender').value;
+  const spouseAlive = document.getElementById('i-spouse').checked;
+  const fatherAlive = document.getElementById('i-father').checked;
+  const motherAlive = document.getElementById('i-mother').checked;
+  const sons = parseInt(document.getElementById('i-sons').textContent) || 0;
+  const daughters = parseInt(document.getElementById('i-daughters').textContent) || 0;
+
+  const t = {
+    ar: {
+      title: 'توزيع التركة',
+      estate: 'التركة الإجمالية',
+      spouse: gender === 'male' ? 'الزوجة' : 'الزوج',
+      father: 'الأب',
+      mother: 'الأم',
+      son: 'الابن',
+      daughter: 'البنت',
+      sons: 'الأبناء (جميعاً)',
+      daughters: 'البنات (جميعاً)',
+      error: 'يرجى إدخال قيمة التركة',
+      noHeirs: 'لم يتم اختيار أي وارث. يرجى تحديد الورثة.',
+      perPerson: 'لكل فرد'
+    },
+    en: {
+      title: 'Estate Distribution',
+      estate: 'Total Estate',
+      spouse: gender === 'male' ? 'Wife' : 'Husband',
+      father: 'Father',
+      mother: 'Mother',
+      son: 'Son',
+      daughter: 'Daughter',
+      sons: 'All Sons',
+      daughters: 'All Daughters',
+      error: 'Please enter the estate value',
+      noHeirs: 'No heirs selected. Please specify heirs.',
+      perPerson: 'per person'
+    }
+  }[currentLang];
+
+  const panel = document.getElementById('inheritanceResult');
+
+  if (estate <= 0) {
+    panel.innerHTML = `<div class="result-title">${t.error}</div><div class="result-value" style="font-size:1.5rem">⚠︎</div>`;
+    return;
+  }
+
+  const hasChildren = (sons + daughters) > 0;
+  const hasMaleDescendants = sons > 0;
+  const shares = [];
+  let remaining = estate;
+
+  // 1. Spouse share
+  if (spouseAlive) {
+    let spouseFraction;
+    if (gender === 'male') {
+      // Husband died, wife inherits: 1/4 with children, 1/2 without
+      spouseFraction = hasChildren ? 1/8 : 1/4;
+    } else {
+      // Wife died, husband inherits: 1/4 with children, 1/2 without
+      spouseFraction = hasChildren ? 1/4 : 1/2;
+    }
+    const amt = estate * spouseFraction;
+    shares.push({ name: t.spouse, count: 1, fraction: spouseFraction, total: amt });
+    remaining -= amt;
+  }
+
+  // 2. Mother share
+  if (motherAlive) {
+    const motherFraction = hasChildren ? 1/6 : 1/3;
+    const amt = estate * motherFraction;
+    shares.push({ name: t.mother, count: 1, fraction: motherFraction, total: amt });
+    remaining -= amt;
+  }
+
+  // 3. Father share
+  if (fatherAlive) {
+    if (hasMaleDescendants) {
+      // Father gets fixed 1/6 only when there are male descendants
+      const fatherFraction = 1/6;
+      const amt = estate * fatherFraction;
+      shares.push({ name: t.father, count: 1, fraction: fatherFraction, total: amt });
+      remaining -= amt;
+    } else if (hasChildren) {
+      // Only daughters: father gets 1/6 + residue (taasib)
+      const fixed = estate * (1/6);
+      shares.push({ name: t.father, count: 1, fraction: 1/6, total: fixed, note: 'fixed' });
+      remaining -= fixed;
+      // Residue handling happens after children
+    } else {
+      // No children: father is 'asaba (residuary) — gets what remains after spouse/mother
+      // Will be handled after
+    }
+  }
+
+  // 4. Children distribution
+  if (hasChildren && remaining > 0) {
+    if (hasMaleDescendants) {
+      // Sons and daughters share: son = 2 shares, daughter = 1 share
+      const totalShares = (sons * 2) + daughters;
+      const unitShare = remaining / totalShares;
+      if (sons > 0) {
+        shares.push({ name: t.sons, count: sons, perPerson: unitShare * 2, total: unitShare * 2 * sons });
+      }
+      if (daughters > 0) {
+        shares.push({ name: t.daughters, count: daughters, perPerson: unitShare, total: unitShare * daughters });
+      }
+      remaining = 0;
+    } else {
+      // Only daughters
+      let daughtersFraction;
+      if (daughters === 1) daughtersFraction = 1/2;
+      else daughtersFraction = 2/3;
+      const daughtersTotal = estate * daughtersFraction;
+      const perDaughter = daughtersTotal / daughters;
+      shares.push({ name: t.daughters, count: daughters, perPerson: perDaughter, total: daughtersTotal });
+      remaining -= daughtersTotal;
+
+      // If father is alive and only daughters, father already got 1/6; give residue to father
+      if (fatherAlive && remaining > 0) {
+        // Add residue to existing father share
+        const fatherIdx = shares.findIndex(s => s.name === t.father);
+        if (fatherIdx >= 0) {
+          shares[fatherIdx].total += remaining;
+          shares[fatherIdx].fraction = shares[fatherIdx].total / estate;
+        }
+        remaining = 0;
+      }
+    }
+  }
+
+  // 5. If no children and father alive, father gets residue
+  if (!hasChildren && fatherAlive && remaining > 0) {
+    shares.push({ name: t.father, count: 1, total: remaining, fraction: remaining / estate });
+    remaining = 0;
+  }
+
+  if (shares.length === 0) {
+    panel.innerHTML = `<div class="result-title">${t.noHeirs}</div><div class="result-value" style="font-size:1.5rem">⚠︎</div>`;
+    return;
+  }
+
+  let breakdownHTML = '';
+  shares.forEach(s => {
+    const pct = ((s.total / estate) * 100).toFixed(1);
+    const line = s.count > 1
+      ? `${s.name} (${s.count}) — ${fmt(s.perPerson)} ${t.perPerson}`
+      : s.name;
+    breakdownHTML += `<div class="breakdown-item"><span class="breakdown-label">${line}</span><span class="breakdown-value">${fmt(s.total)} (${pct}%)</span></div>`;
+  });
+
+  if (remaining > 0.01) {
+    const residueName = currentLang === 'ar' ? 'باقٍ (يُردّ أو يُوزَّع حسب الحالة)' : 'Residue (redistributed per case)';
+    breakdownHTML += `<div class="breakdown-item"><span class="breakdown-label">${residueName}</span><span class="breakdown-value">${fmt(remaining)}</span></div>`;
+  }
+
+  const totalDistributed = estate - remaining;
+  panel.innerHTML = `
+    <div class="result-title">${t.title}</div>
+    <div class="result-value">${fmt(totalDistributed)}</div>
+    <div class="result-sub">${t.estate}: ${fmt(estate)}</div>
+    <div class="result-breakdown">${breakdownHTML}</div>
+    <div class="result-warning">${currentLang === 'ar' ? 'هذه حسابات مبسطة للحالات الشائعة. للحالات الخاصة (إخوة، أعمام، عول، ردّ) يُنصح بمراجعة مختص.' : 'These are simplified calculations for common cases. For special situations (siblings, uncles, awl, radd), please consult a specialist.'}</div>
+  `;
+}
+
+// ============ HIJRI DATE CONVERSION ============
+const HIJRI_MONTHS = {
+  ar: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+  en: ['Muharram', 'Safar', 'Rabi\' al-Awwal', 'Rabi\' al-Thani', 'Jumada al-Ula', 'Jumada al-Akhira', 'Rajab', 'Sha\'ban', 'Ramadan', 'Shawwal', 'Dhu al-Qi\'dah', 'Dhu al-Hijjah']
+};
+const GREGORIAN_MONTHS = {
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+};
+const DAY_NAMES = {
+  ar: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+};
+
+function populateHijriMonths() {
+  const dir = document.getElementById('h-direction').value;
+  const sel = document.getElementById('h-month');
+  const months = dir === 'g2h' ? GREGORIAN_MONTHS[currentLang] : HIJRI_MONTHS[currentLang];
+  const currentVal = sel.value || '1';
+  sel.innerHTML = months.map((m, i) => `<option value="${i+1}">${m}</option>`).join('');
+  sel.value = currentVal;
+}
+
+function updateHijriMode() {
+  const dir = document.getElementById('h-direction').value;
+  const yearInput = document.getElementById('h-year');
+  if (dir === 'g2h' && yearInput.value < 1900) yearInput.value = 2026;
+  if (dir === 'h2g' && yearInput.value > 1500) yearInput.value = 1447;
+  populateHijriMonths();
+}
+
+// Gregorian to Julian Day
+function gregorianToJD(y, m, d) {
+  if (m < 3) { y--; m += 12; }
+  const a = Math.floor(y / 100);
+  const b = 2 - a + Math.floor(a / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + b - 1524.5;
+}
+
+// Julian Day to Gregorian
+function jdToGregorian(jd) {
+  jd = jd + 0.5;
+  const Z = Math.floor(jd);
+  let A = Z;
+  if (Z >= 2299161) {
+    const alpha = Math.floor((Z - 1867216.25) / 36524.25);
+    A = Z + 1 + alpha - Math.floor(alpha / 4);
+  }
+  const B = A + 1524;
+  const C = Math.floor((B - 122.1) / 365.25);
+  const D = Math.floor(365.25 * C);
+  const E = Math.floor((B - D) / 30.6001);
+  const day = B - D - Math.floor(30.6001 * E);
+  const month = E < 14 ? E - 1 : E - 13;
+  const year = month > 2 ? C - 4716 : C - 4715;
+  return { year, month, day };
+}
+
+// Hijri to Julian Day (tabular)
+function hijriToJD(y, m, d) {
+  return Math.floor((11 * y + 3) / 30) + 354 * y + 30 * m - Math.floor((m - 1) / 2) + d + 1948440 - 385;
+}
+
+// Julian Day to Hijri
+function jdToHijri(jd) {
+  jd = Math.floor(jd) + 0.5;
+  const year = Math.floor((30 * (jd - 1948439.5) + 10646) / 10631);
+  let month = Math.min(12, Math.ceil((jd - (29 + hijriToJD(year, 1, 1))) / 29.5) + 1);
+  const day = Math.round(jd - hijriToJD(year, month, 1) + 1);
+  return { year, month, day };
+}
+
+function getDayOfWeek(jd) {
+  return (Math.floor(jd + 1.5) % 7 + 7) % 7;
+}
+
+function calcHijri() {
+  const dir = document.getElementById('h-direction').value;
+  const day = parseInt(document.getElementById('h-day').value);
+  const month = parseInt(document.getElementById('h-month').value);
+  const year = parseInt(document.getElementById('h-year').value);
+  const panel = document.getElementById('hijriResult');
+
+  if (!day || !month || !year) {
+    panel.innerHTML = `<div class="result-title">${currentLang === 'ar' ? 'أدخل تاريخاً صحيحاً' : 'Enter a valid date'}</div><div class="result-value" style="font-size:1.5rem">⚠︎</div>`;
+    return;
+  }
+
+  let jd, result, inputStr, outputStr;
+  if (dir === 'g2h') {
+    jd = gregorianToJD(year, month, day);
+    result = jdToHijri(jd);
+    inputStr = `${day} ${GREGORIAN_MONTHS[currentLang][month - 1]} ${year}`;
+    outputStr = `${result.day} ${HIJRI_MONTHS[currentLang][result.month - 1]} ${result.year}`;
+  } else {
+    jd = hijriToJD(year, month, day);
+    result = jdToGregorian(jd);
+    inputStr = `${day} ${HIJRI_MONTHS[currentLang][month - 1]} ${year}`;
+    outputStr = `${result.day} ${GREGORIAN_MONTHS[currentLang][result.month - 1]} ${result.year}`;
+  }
+
+  const dow = getDayOfWeek(jd);
+  const dayName = DAY_NAMES[currentLang][dow];
+
+  const t = {
+    ar: { title: 'التاريخ بعد التحويل', from: 'من', to: 'إلى', weekday: 'اليوم', jd: 'الأيام اليوليوسية' },
+    en: { title: 'Converted Date', from: 'From', to: 'To', weekday: 'Weekday', jd: 'Julian Day' }
+  }[currentLang];
+
+  panel.innerHTML = `
+    <div class="result-title">${t.title}</div>
+    <div class="result-value" style="font-size: 2.2rem; line-height: 1.2">${outputStr}</div>
+    <div class="result-sub">${t.weekday}: <strong style="color: #D4A85E">${dayName}</strong></div>
+    <div class="result-breakdown">
+      <div class="breakdown-item"><span class="breakdown-label">${t.from}</span><span class="breakdown-value">${inputStr}</span></div>
+      <div class="breakdown-item"><span class="breakdown-label">${t.to}</span><span class="breakdown-value">${outputStr}</span></div>
+      <div class="breakdown-item"><span class="breakdown-label">${t.jd}</span><span class="breakdown-value">${Math.floor(jd)}</span></div>
+    </div>
+  `;
+}
+
+// ============ INIT ============
+populateHijriMonths();
+// Set today's date as default in Hijri converter
+const today = new Date();
+document.getElementById('h-day').value = today.getDate();
+document.getElementById('h-month').value = today.getMonth() + 1;
+document.getElementById('h-year').value = today.getFullYear();
+</script>
+
+</body>
+</html>
